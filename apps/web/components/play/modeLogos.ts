@@ -10,6 +10,6 @@ export const MODE_LOGOS = {
   ranked: { src: "/assets/modes/mode-ranked.webp", width: 480, height: 434 },
   friends: { src: "/assets/modes/mode-friends.webp", width: 480, height: 388 },
   local: { src: "/assets/modes/mode-local.webp", width: 480, height: 375 },
-  private: { src: "/assets/modes/mode-private.webp", width: 480, height: 420 },
+  private: { src: "/assets/modes/mode-private.webp", width: 480, height: 320 },
   practice: { src: "/assets/modes/mode-practice.webp", width: 480, height: 394 },
 } satisfies Record<string, ModeLogo>;
