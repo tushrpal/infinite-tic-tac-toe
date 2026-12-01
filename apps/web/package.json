@@ -10,6 +10,16 @@
     "type-check": "tsc --noEmit",
     "test": "vitest"
   },
+  "//browserslist": "Modern targets so Next/SWC stops shipping polyfills (Array.prototype.at, Object.hasOwn, etc. — the PageSpeed 'Legacy JavaScript' ~22 KiB). Lives here, not .browserslistrc, so it resolves reliably in the pnpm monorepo on Vercel. Floor = Safari/iOS 15.4 (first with Array.prototype.at / Object.hasOwn).",
+  "browserslist": [
+    "Chrome >= 100",
+    "Edge >= 100",
+    "Firefox >= 100",
+    "Safari >= 15.4",
+    "iOS >= 15.4",
+    "not dead",
+    "not op_mini all"
+  ],
   "dependencies": {
     "@infinite-ttt/game-engine": "workspace:*",
     "@react-three/drei": "^9.122.0",

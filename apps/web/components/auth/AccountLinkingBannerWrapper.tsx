@@ -37,11 +37,19 @@ export function AccountLinkingBannerWrapper() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto w-full px-4 pt-4">
-      <AccountLinkingBanner
-        onLinkClick={() => router.push("/profile")}
-        onDismiss={handleDismiss}
-      />
+    // Floating (fixed) overlay rather than an in-flow block. The banner only
+    // appears after an async player check resolves; when it lived in the normal
+    // flow between the nav and the page it pushed the hero down on arrival,
+    // which Lighthouse scored as ~0.18 Cumulative Layout Shift. As a fixed card
+    // it never reflows the content above it, so CLS stays ~0. It clears the
+    // mobile bottom nav (bottom-[4.5rem]) and sits lower on desktop.
+    <div className="pointer-events-none fixed inset-x-0 bottom-[4.5rem] z-40 px-4 md:bottom-4">
+      <div className="pointer-events-auto mx-auto w-full max-w-md rounded-lg bg-surface-elevated/95 shadow-xl backdrop-blur supports-[backdrop-filter]:bg-surface-elevated/80">
+        <AccountLinkingBanner
+          onLinkClick={() => router.push("/profile")}
+          onDismiss={handleDismiss}
+        />
+      </div>
     </div>
   );
 }
