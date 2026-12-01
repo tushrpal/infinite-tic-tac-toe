@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  motion,
+  m,
   useMotionValueEvent,
   useTransform,
   type MotionValue,
@@ -42,7 +42,7 @@ export function HomeOverlay({
   });
 
   return (
-    <motion.div
+    <m.div
       style={{ opacity: scrollOpacity, y: scrollY }}
       className={cn(
         "pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-start px-6 pt-24 text-center sm:pt-28 lg:items-start lg:justify-center lg:px-16 lg:pt-0 lg:text-left",
@@ -50,7 +50,7 @@ export function HomeOverlay({
       )}
     >
       <div className="max-w-xl lg:max-w-lg">
-        <motion.p
+        <m.p
           initial={initial}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -59,7 +59,7 @@ export function HomeOverlay({
           The board
           <br />
           never stays still
-        </motion.p>
+        </m.p>
 
         {/*
         Deliberately NOT a `motion.h1`. framer-motion's `initial` prop is
@@ -87,7 +87,7 @@ export function HomeOverlay({
           </span>
         </h1>
 
-        <motion.p
+        <m.p
           initial={initial}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
@@ -95,9 +95,9 @@ export function HomeOverlay({
         >
           A strategic twist on the classic game. Make your move, adapt, and
           outplay in an infinite battle.
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           initial={initial}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
@@ -121,9 +121,9 @@ export function HomeOverlay({
               View Leaderboard
             </Button>
           </Link>
-        </motion.div>
+        </m.div>
 
-        <motion.dl
+        <m.dl
           initial={initial}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
@@ -141,7 +141,7 @@ export function HomeOverlay({
               </dd>
             </div>
           ))}
-        </motion.dl>
+        </m.dl>
       </div>
 
       <p
@@ -156,6 +156,6 @@ export function HomeOverlay({
         <br />
         Repeat
       </p>
-    </motion.div>
+    </m.div>
   );
 }

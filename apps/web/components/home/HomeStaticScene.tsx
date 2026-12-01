@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import { m, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/helpers";
 import { useIsDesktop } from "@/hooks/useResponsive";
 
@@ -61,11 +61,11 @@ export function HomeStaticScene({
       )}
     >
       <div className="absolute left-1/2 top-[76%] w-[64vw] max-w-[360px] -translate-x-1/2 lg:left-auto lg:right-[7%] lg:top-1/2 lg:w-[38vw] lg:max-w-[600px] lg:-translate-y-1/2 lg:translate-x-0">
-        <motion.div
+        <m.div
           style={{ scale: boardScale, rotate: boardRotate, x: boardX, y: boardY }}
           className="relative"
         >
-          <motion.div
+          <m.div
             style={{ opacity: glowOpacity }}
             className="absolute inset-[-8%] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.45)_0%,rgba(168,85,247,0)_70%)]"
           />
@@ -92,10 +92,10 @@ export function HomeStaticScene({
               className="relative h-auto w-full"
             />
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.div
+      <m.div
         style={{ y: rockOneY, rotate: rockOneRotate }}
         className="absolute right-[6%] top-[16%] w-12 lg:right-[3%] lg:w-16"
       >
@@ -114,8 +114,8 @@ export function HomeStaticScene({
             className="h-auto w-full"
           />
         </div>
-      </motion.div>
-      <motion.div
+      </m.div>
+      <m.div
         style={{ y: rockTwoY, rotate: rockTwoRotate }}
         className="absolute bottom-[14%] left-[6%] w-10 lg:left-[46%] lg:w-14"
       >
@@ -134,7 +134,7 @@ export function HomeStaticScene({
             className="h-auto w-full"
           />
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

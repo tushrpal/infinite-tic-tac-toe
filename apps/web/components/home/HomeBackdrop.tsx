@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import {
-  motion,
+  m,
   useMotionValue,
   useSpring,
   useTransform,
@@ -49,11 +49,11 @@ export function HomeBackdrop({
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
-      <motion.div
+      <m.div
         style={{ x, y, scale: scrollScale }}
         className="absolute -inset-x-[5%] -inset-y-[5%]"
       >
-        <motion.div style={{ opacity: scrollOpacity }} className="relative h-full w-full">
+        <m.div style={{ opacity: scrollOpacity }} className="relative h-full w-full">
           {/*
             `quality={40}`, down from 60. This is the LCP candidate on `/`, and
             it renders at 0.4 opacity beneath the two gradient overlays below —
@@ -71,8 +71,8 @@ export function HomeBackdrop({
             quality={40}
             className="object-cover"
           />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
       <div className="absolute inset-0 bg-gradient-to-r from-[#070711] via-[#070711]/60 to-[#070711]/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#070711] via-transparent to-[#070711]/50" />
     </div>

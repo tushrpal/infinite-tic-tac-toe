@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { LazyMotion, domAnimation } from "framer-motion";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useIntersectionObserver } from "@/hooks/usePerformance";
 import { HomeBackdrop } from "./HomeBackdrop";
@@ -25,6 +26,13 @@ export function HomeHero() {
   });
 
   return (
+    // LazyMotion with the `domAnimation` feature bundle lets every hero
+    // component use the lightweight `m.*` primitives instead of the full
+    // `motion.*` factory. That drops framer-motion's heaviest module (the
+    // `domMax` drag/layout projection engine, which this scene never uses)
+    // from the homepage bundle — trimming the first-party "unused JavaScript"
+    // PageSpeed flagged. All `m.*` users below are descendants of this scope.
+    <LazyMotion features={domAnimation}>
     <section
       ref={sectionRef}
       className="home-hero-scope relative isolate h-[200svh] lg:h-[240svh]"
@@ -46,5 +54,6 @@ export function HomeHero() {
           next section's background instead of being cut off by a hard edge. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-[#070711]/70 to-[#070711] lg:h-80" />
     </section>
+    </LazyMotion>
   );
 }
