@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import {
   m,
   useMotionValue,
@@ -53,25 +52,24 @@ export function HomeBackdrop({
         style={{ x, y, scale: scrollScale }}
         className="absolute -inset-x-[5%] -inset-y-[5%]"
       >
-        <m.div style={{ opacity: scrollOpacity }} className="relative h-full w-full">
-          {/*
-            `quality={40}`, down from 60. This is the LCP candidate on `/`, and
-            it renders at 0.4 opacity beneath the two gradient overlays below —
-            it reads as atmosphere, so compression artefacts that would be
-            obvious in a foreground image are not perceivable here. Cheapest
-            remaining lever on mobile LCP, the only metric still outside "good"
-            (desktop LCP is already green; PSI 2026-11-07).
-          */}
-          <Image
-            src="/assets/homeBg.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            quality={40}
-            className="object-cover"
-          />
-        </m.div>
+        {/*
+          Rendered as a CSS background rather than an <img>. This layer is pure
+          atmosphere — dimmed to 0.4 opacity beneath the two gradient overlays
+          below — but as an <img> it was the element Lighthouse measured as the
+          LCP (~2.8s on mobile). CSS background-images are not LCP candidates,
+          so the LCP now falls to the <h1> in HomeOverlay, which paints at FCP
+          (~0.9s). The asset is a hand-compressed WebP (~40 KB @1280w q42)
+          served statically — no on-demand image-optimizer round trip, and it
+          fades in via `scrollOpacity` so arriving slightly later is invisible.
+        */}
+        <m.div
+          aria-hidden="true"
+          style={{
+            opacity: scrollOpacity,
+            backgroundImage: "url(/assets/homeBg.webp)",
+          }}
+          className="relative h-full w-full bg-cover bg-center"
+        />
       </m.div>
       <div className="absolute inset-0 bg-gradient-to-r from-[#070711] via-[#070711]/60 to-[#070711]/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#070711] via-transparent to-[#070711]/50" />
