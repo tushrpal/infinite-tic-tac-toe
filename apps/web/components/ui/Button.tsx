@@ -42,8 +42,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary: cn(
-        "bg-accent-primary text-accent-primary-foreground",
-        "hover:bg-opacity-90",
+        // Uses --accent-primary-strong (a contrast-safe darker shade of the
+        // accent) so the foreground text meets WCAG AA; plain --accent-primary
+        // only reaches ~4.2:1 with white. See globals.css.
+        "bg-[var(--accent-primary-strong)] text-accent-primary-foreground",
+        "hover:brightness-110",
         "focus:ring-accent-primary",
         "shadow-lg shadow-accent-primary/20",
       ),
