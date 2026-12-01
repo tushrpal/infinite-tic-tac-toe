@@ -47,7 +47,8 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-muted: #475569;
+  /* #475569 failed WCAG AA on the dark surfaces (~2.4:1); #8792a6 is ~5.7:1. */
+  --text-muted: #8792a6;
   --text-tertiary: #64748b;
 
   --critical: #ef4444;
@@ -88,7 +89,8 @@
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  /* #94a3b8 failed WCAG AA on white (~2.6:1); #64748b is ~4.8:1. */
+  --text-muted: #64748b;
   --text-tertiary: #64748b;
 
   --critical: #dc2626;

@@ -1,0 +1,18 @@
+# Target modern browsers so Next.js / SWC stops shipping polyfills and legacy
+# transforms for syntax every current browser supports natively.
+#
+# Without this file Next falls back to a very broad default, which pulled in
+# polyfills for Array.prototype.at / flat / flatMap, Object.fromEntries /
+# hasOwn, String.prototype.trimEnd, etc. (the "Legacy JavaScript" / "Reduce
+# unused JavaScript" PageSpeed audit, ~22 KiB).
+#
+# The floors below are the versions where ALL of those features are native:
+# notably Safari/iOS 15.4 (Array.prototype.at, Object.hasOwn). This still
+# covers well over 95% of real traffic for a browser game.
+Chrome >= 100
+Edge >= 100
+Firefox >= 100
+Safari >= 15.4
+iOS >= 15.4
+not dead
+not op_mini all

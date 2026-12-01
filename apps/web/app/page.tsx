@@ -52,7 +52,13 @@ export default function HomePage() {
       <HomeHero />
 
       {/* Feature Cards */}
-      <section className="px-4 py-16">
+      <section aria-labelledby="features-heading" className="px-4 py-16">
+        {/* Visually hidden, but keeps the heading order sequential (the hero is
+            the h1, the feature cards are h3): h1 → h2 → h3. Fixes the Lighthouse
+            "Heading elements are not in a sequentially-descending order" audit. */}
+        <h2 id="features-heading" className="sr-only">
+          Game features
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <FeatureCard
             icon={<GameModeIcon />}

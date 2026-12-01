@@ -90,8 +90,11 @@ export const themes: Record<ThemeId, Theme> = {
     },
     text: {
       primary: '#f8fafc',
+      // Lightened from #475569 (2.4:1 on the dark surfaces — fails WCAG AA) to
+      // #8792a6 (~5.7:1), so muted captions (e.g. the onboarding modal) are
+      // legible. Still dimmer than `secondary` so the hierarchy holds.
       secondary: '#94a3b8',
-      muted: '#475569',
+      muted: '#8792a6',
     },
   },
 
@@ -131,7 +134,9 @@ export const themes: Record<ThemeId, Theme> = {
     text: {
       primary: '#0f172a',
       secondary: '#475569',
-      muted: '#94a3b8',
+      // Darkened from #94a3b8 (2.6:1 on white — fails WCAG AA) to #64748b
+      // (~4.8:1) so muted text passes on the light surface too.
+      muted: '#64748b',
     },
   },
 
