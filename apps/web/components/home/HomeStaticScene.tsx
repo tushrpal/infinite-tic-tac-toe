@@ -71,23 +71,20 @@ export function HomeStaticScene({
           />
           <div className={cn("relative", float && "motion-safe:animate-float")}>
             {/*
-              `loading="eager"` rather than `priority`. Both are above the
-              fold, but `priority` emits fetchpriority="high" + a preload, and
-              having two high-priority images means the browser can't
-              prioritise either — they just split the connection.
-
-              The LCP element is the full-bleed backdrop (homeBg, `fill` at
-              100vw), so that one keeps `priority`. This board is a 600px
-              foreground element: it still loads immediately, it just no longer
-              competes with the image LCP is actually measured against.
+              The backdrop is now a CSS background (not an <img>), so this board
+              is the element Lighthouse measures as the LCP. It therefore takes
+              `priority` — emitting fetchpriority="high" + a preload so it is
+              discovered immediately (fixes the "LCP request discovery" audit),
+              and it uses a hand-compressed WebP (~34 KB vs the 109 KB the PNG
+              optimised to) to keep that LCP fast.
             */}
             <Image
-              src="/assets/board.png"
+              src="/assets/board.webp"
               alt=""
               width={600}
               height={600}
-              loading="eager"
-              quality={80}
+              priority
+              quality={65}
               sizes="(min-width: 1024px) 600px, (min-width: 640px) 360px, 64vw"
               className="relative h-auto w-full"
             />
@@ -106,7 +103,7 @@ export function HomeStaticScene({
           )}
         >
           <Image
-            src="/assets/rock1.png"
+            src="/assets/rock1.webp"
             alt=""
             width={100}
             height={100}
@@ -126,7 +123,7 @@ export function HomeStaticScene({
           )}
         >
           <Image
-            src="/assets/rock2.png"
+            src="/assets/rock2.webp"
             alt=""
             width={100}
             height={100}
